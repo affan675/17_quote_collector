@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotify – 410+ Quotes</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Cursor Elements -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader"></div>
+        <p>Unfolding wisdom...</p>
+    </div>
+
+    <!-- Toast for copy -->
+    <div class="copy-toast" id="copyToast">Copied!</div>
+
+    <div class="container">
+        <header>
+            <div class="logo">Quotify</div>
+            <!-- Theme toggle button -->
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-icon">☀️</span>
+            </button>
+            <div class="nav-buttons">
+                <button class="btn active" id="navRandom">Random Quote</button>
+                <!-- The button text will be updated by JavaScript -->
+                <button class="btn" id="navBrowse">Browse All</button>
+            </div>
+        </header>
+
+        <!-- Random Quote Section -->
+        <section class="section active" id="randomSection">
+            <div class="quote-card">
+                <div class="quote-text" id="displayQuote">Click "New Quote" to start</div>
+                <div class="quote-author" id="displayAuthor"></div>
+                <div class="action-buttons">
+                    <button class="btn" id="newQuoteBtn">New Quote</button>
+                    <button class="btn" id="copyQuoteBtn">📋 Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Browse All Section -->
+        <section class="section" id="browseSection">
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search by quote or author...">
+            </div>
+            <div class="quotes-grid" id="quotesGrid"></div>
+            <div class="pagination" id="pagination"></div>
+        </section>
+    </div>
+    <script>
+        if (typeof extraQuotes !== 'undefined') {
+  quotes = quotes.concat(extraQuotes);
+}
+// 👇 Update the button label to show the real total
+navBrowse.textContent = `Browse All (${quotes.length})`;
+    </script>
+    <!-- IMPORTANT: load extra quotes BEFORE your main script -->
+    <script src="extra_quote.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
